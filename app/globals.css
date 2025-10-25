@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Juice shop theme (light) */
+    --background: 18 90% 98%; /* soft peach */
+    --foreground: 24 20% 8%; /* warm dark text */
+    --card: 20 90% 99%; /* near-white with warm tint */
+    --card-foreground: 24 20% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+  /* primary: juicy orange, secondary: bright lime */
+  --primary: 24 100% 48%; /* orange */
+  --primary-foreground: 0 0% 98%;
+  --secondary: 90 65% 48%; /* lime/green */
+  --secondary-foreground: 0 0% 9%;
+  --muted: 18 50% 95%;
+  --muted-foreground: 24 12% 40%;
+  --accent: 24 100% 60%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 38 92% 50%;
+    --radius: 0.75rem;
+    --sidebar-background: 18 90% 98%;
+    --sidebar-foreground: 24 20% 8%;
+    --sidebar-primary: 24 100% 48%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 90 65% 48%;
+    --sidebar-accent-foreground: 0 0% 9%;
+    --sidebar-border: 18 30% 92%;
+    --sidebar-ring: 24 100% 48%;
+  }
+
+  .dark {
+    /* Juice shop theme (dark) */
+    --background: 210 20% 6%; /* deep, muted background */
+    --foreground: 24 10% 92%;
+    --card: 210 15% 10%;
+    --card-foreground: 24 10% 92%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 98%;
+  --primary: 24 100% 48%;
+  --primary-foreground: 0 0% 7%;
+  --secondary: 90 65% 40%;
+  --secondary-foreground: 0 0% 98%;
+  --muted: 210 10% 14%;
+  --muted-foreground: 210 10% 50%;
+  --accent: 24 100% 40%;
+  --accent-foreground: 0 0% 7%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 10% 18%;
+    --input: 210 10% 18%;
+    --ring: 24 100% 48%;
+    --sidebar-background: 210 15% 10%;
+    --sidebar-foreground: 24 10% 92%;
+    --sidebar-primary: 24 100% 48%;
+    --sidebar-primary-foreground: 0 0% 7%;
+    --sidebar-accent: 210 15% 12%;
+    --sidebar-accent-foreground: 24 10% 92%;
+    --sidebar-border: 210 10% 18%;
+    --sidebar-ring: 24 100% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans), system-ui, sans-serif;
+  }
+}
+
+/* Hero bounce animation */
+@keyframes hero-bounce {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-12px) scale(1.02);
+  }
+}
+
+@layer components {
+  .animate-hero-bounce {
+    animation: hero-bounce 6s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  /* Hover increase animation for cards: small scale/pulse triggered shortly after hover */
+  @keyframes hover-increase {
+    0% { transform: scale(1); }
+    60% { transform: scale(1.04); }
+    100% { transform: scale(1.02); }
+  }
+
+  /* apply the animation when a parent .group is hovered; delay so it triggers after a short hover */
+  .group:hover .hover-increase {
+    animation: hover-increase 350ms ease forwards;
+    animation-delay: 140ms;
+    will-change: transform;
+  }
+}
+
+/* Leaf PNG float animation for decorative leaves in the hero */
+@keyframes leaf-float {
+  0% { transform: translateY(0) rotate(var(--leaf-rot, 0deg)) scale(var(--leaf-scale, 1)); }
+  50% { transform: translateY(-12px) rotate(calc(var(--leaf-rot, 0deg) + 6deg)) scale(calc(var(--leaf-scale, 1) * 1.03)); }
+  100% { transform: translateY(0) rotate(var(--leaf-rot, 0deg)) scale(var(--leaf-scale, 1)); }
+}
+
+.leaf-image {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
